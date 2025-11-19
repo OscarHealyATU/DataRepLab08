@@ -78,7 +78,11 @@ app.get('/api/movie/:id', async (req, res) => {
   const movie = await movieModel.findById(req.params.id);
   res.send(movie);
 });
-
+app.put('/api/movie/:id', async (req, res) => {
+  const {title, year, poster} = req.body;
+    let movie = await Movie.findByIdAndUpdate(req.params.id, {title,year,poster}, { new: true });
+    res.send(movie);
+});
 
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
